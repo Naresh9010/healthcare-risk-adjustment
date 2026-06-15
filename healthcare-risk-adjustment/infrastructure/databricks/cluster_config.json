@@ -1,0 +1,22 @@
+{
+  "cluster_name": "healthcare-risk-adjustment",
+  "spark_version": "14.3.x-scala2.12",
+  "node_type_id": "Standard_DS3_v2",
+  "num_workers": 2,
+  "autotermination_minutes": 60,
+  "spark_conf": {
+    "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension",
+    "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog",
+    "spark.databricks.delta.optimizeWrite.enabled": "true",
+    "spark.databricks.delta.autoCompact.enabled": "true"
+  },
+  "spark_env_vars": {
+    "OPENAI_API_KEY": "{{secrets/healthcare/openai_api_key}}"
+  },
+  "libraries": [
+    {"pypi": {"package": "great-expectations==0.18.12"}},
+    {"pypi": {"package": "openai==1.12.0"}},
+    {"pypi": {"package": "langchain==0.1.9"}},
+    {"pypi": {"package": "loguru==0.7.2"}}
+  ]
+}
